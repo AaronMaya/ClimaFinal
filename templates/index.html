@@ -1,0 +1,25 @@
+<!DOCTYPE html> 
+<html lang="es">
+
+<head>
+    <meta charset= "UTF-8"> <title>clima</title>
+</head>
+
+<body>
+    <hl>clima</hl>
+    <form method= "POST">
+    <input type ="text" name="city" placeholder="Ciudad" required>
+    <button type="submit">Consultar</button>
+
+   </form>
+{% if error%} 
+<p style="color: red; ">{{error}}</p>
+{% endif %}
+{{%if weather %}}
+<h2>{{weather.ciudad}},{{weather.pais}}</h2>
+<p>Temperatura: {{weather.temperatura| round(1)}}°C</p>
+<p>Clima: {{weather.descripcion }}</p>
+<img src="http://openweathermap.org/img/wn/ {{weather.icono}}.png">
+    {% endif %}
+</body>
+</html>
