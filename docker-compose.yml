@@ -1,9 +1,6 @@
-version: '3.8'
-
 services:
-web:
-build:
-ports:
-   - "5000:5000"
-environment:
-    - OPENWEATHER_API_KEY=297f5c0ef9cd1057dc7dd3c7199ebb3f
+  web:
+    build: .
+    network_mode: "host" 
+    environment:
+      - OPENWEATHER_API_KEY=297f5c0ef9cd1057dc7dd3c7199ebb3f

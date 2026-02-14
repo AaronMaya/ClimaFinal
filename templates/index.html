@@ -1,25 +1,138 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset= "UTF-8"> <title>clima</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiempo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-clear: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%);
+            --bg-clouds: linear-gradient(180deg, #bdc3c7 0%, #2c3e50 100%);
+            --bg-rain: linear-gradient(180deg, #4b6cb7 0%, #182848 100%);
+            --bg-default: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            transition: background 0.5s ease;
+            background: var(--bg-default);
+            overflow: hidden;
+        }
+
+        /* Clases para el fondo dinámico */
+        body.Clear { background: var(--bg-clear); }
+        body.Clouds { background: var(--bg-clouds); }
+        body.Rain, body.Drizzle { background: var(--bg-rain); }
+        body.Thunderstorm { background: #1a1a1a; }
+
+        .container {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            padding: 25px;
+            border-radius: 30px;
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        button {
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: none;
+            background: #ffffff;
+            color: #333;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        button:active { transform: scale(0.95); }
+
+        .wand-card {
+            width: 100%;
+            border-radius: 20px;
+            margin: 15px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        .details {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            background: rgba(0,0,0,0.1);
+            padding: 15px;
+            border-radius: 20px;
+        }
+
+        .error { 
+            background: rgba(255, 0, 0, 0.4); 
+            padding: 10px; 
+            border-radius: 15px; 
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+    </style>
 </head>
+<body class="{{ weather.main_clima if weather else '' }}">
 
-<body>
-    <hl>clima</hl>
-    <form method= "POST">
-    <input type ="text" name="city" placeholder="Ciudad" required>
-    <button type="submit">Consultar</button>
+    <div class="container">
+        <form method="POST" class="search-box">
+            <input type="text" name="city" placeholder="Ej: Londres, Toluca..." required>
+            <button type="submit">🔍</button>
+        </form>
 
-   </form>
-{% if error%} 
-<p style="color: red; ">{{error}}</p>
-{% endif %}
-{{%if weather %}}
-<h2>{{weather.ciudad}},{{weather.pais}}</h2>
-<p>Temperatura: {{weather.temperatura| round(1)}}°C</p>
-<p>Clima: {{weather.descripcion }}</p>
-<img src="http://openweathermap.org/img/wn/ {{weather.icono}}.png">
-    {% endif %}
+        {% if error %}
+            <div class="error">⚠️ {{ error }}</div>
+        {% endif %}
+
+        {% if weather %}
+        <div class="weather-info">
+            <div style="font-size: 1.2rem; margin-bottom: 10px; font-weight: 300;">
+                Mostrando resultados para:
+            </div>
+            
+            <img src="{{ weather.ruta_imagen }}" alt="Tarjeta de Clima" class="wand-card">
+
+            <div class="details">
+                <div>
+                    <span style="font-size: 1.5rem;">💧</span><br>
+                    <strong>{{ weather.humedad }}%</strong><br>
+                    Humedad
+                </div>
+                <div>
+                    <span style="font-size: 1.5rem;">💨</span><br>
+                    <strong>{{ weather.viento }} m/s</strong><br>
+                    Viento
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
 </body>
 </html>
