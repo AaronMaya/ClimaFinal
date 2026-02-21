@@ -10,14 +10,14 @@ app = Flask(__name__)
 API_KEY = os.getenv('OPENWEATHER_API_KEY', '297f5c0ef9cd1057dc7dd3c7199ebb3f')
 
 def generar_imagen_clima(data):
-    # Limpiamos el nombre de la ciudad para el archivo
+   
     nombre_limpio = data['ciudad'].replace(" ", "_")
     path_imagen = f"static/clima_{nombre_limpio}.png"
     
     if not os.path.exists('static'):
         os.makedirs('static')
 
-    # Mapa de colores de fondo según el clima
+   
     color_map = {
         'Clear': '#4facfe',
         'Clouds': '#7f8c8d',
@@ -30,39 +30,39 @@ def generar_imagen_clima(data):
 
     with Image(width=500, height=250, background=Color(bg_color)) as img:
         with Drawing() as draw:
-            # Ruta de la fuente instalada en el contenedor
+          
             draw.font = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
             
-            # --- DIBUJO DEL ICONO GEOMÉTRICO ---
+         
             draw.stroke_color = Color('white')
             draw.stroke_width = 1
             clima = data['main_clima']
 
             if clima == 'Clear':
-                # Dibujamos un Sol
+                # Dibujo Sol
                 draw.fill_color = Color('#f1c40f')
                 draw.circle((400, 100), (400, 140)) # Centro (400,100), Radio 40
             
             elif clima == 'Clouds':
-                # Dibujamos una Nube (unión de círculos)
+                # Dibujo de Nube
                 draw.fill_color = Color('#ffffff')
                 draw.circle((380, 110), (380, 140))
                 draw.circle((420, 110), (420, 140))
                 draw.circle((400, 90), (400, 120))
             
             elif clima in ['Rain', 'Drizzle', 'Thunderstorm']:
-                # Nube Gris + Gotas de lluvia
+                # Nube Gris y Gotas
                 draw.fill_color = Color('#bdc3c7')
                 draw.circle((380, 100), (380, 130))
                 draw.circle((420, 100), (420, 130))
                 draw.circle((400, 80), (400, 110))
-                # Dibujo de líneas de lluvia
+                # Dibujo de lluvia
                 draw.stroke_color = Color('#3498db')
                 draw.line((385, 130), (380, 150))
                 draw.line((400, 130), (395, 150))
                 draw.line((415, 130), (410, 150))
 
-            # --- TEXTO DE LA TARJETA ---
+            
             draw.fill_color = Color('white')
             draw.stroke_color = Color('transparent')
             
@@ -98,7 +98,7 @@ def get_weather(city):
                 'viento': data['wind']['speed'],      
                 'main_clima': data['weather'][0]['main'] 
             }
-            # Generamos la imagen con el dibujo dinámico
+            
             clima_info['ruta_imagen'] = generar_imagen_clima(clima_info)
             return clima_info
         else:
