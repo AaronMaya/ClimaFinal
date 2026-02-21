@@ -2,7 +2,7 @@ FROM python:3.9-slim
 
 WORKDIR /app
 
-# Instalamos dependencias del sistema y FUENTES para Wand
+
 RUN apt-get update && apt-get install -y \
     curl \
     libmagickwand-dev \
@@ -10,7 +10,7 @@ RUN apt-get update && apt-get install -y \
     --no-install-recommends && \
     rm -rf /var/lib/apt/lists/*
 
-# Configuración de seguridad para ImageMagick
+
 RUN sed -i 's/domain="coder" rights="none" pattern="PDF"/domain="coder" rights="read|write" pattern="PDF"/' /etc/ImageMagick-6/policy.xml || true
 
 COPY requirements.txt .
